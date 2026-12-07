@@ -1,0 +1,8 @@
+.workbuddy/
+.DS_Store
+OffWorkCountdown
+OffWorkCountdown.app/
+WindowsBuild/bin/
+WindowsBuild/obj/
+WindowsBuild/out/
+*.icns
