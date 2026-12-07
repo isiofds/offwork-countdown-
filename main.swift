@@ -1,5 +1,6 @@
 import AppKit
 import UserNotifications
+import Darwin
 
 // MARK: - 上班倒计时（macOS 菜单栏常驻小工具）
 final class CountdownApp: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTextFieldDelegate {
@@ -334,6 +335,16 @@ final class CountdownApp: NSObject, NSApplicationDelegate, NSWindowDelegate, NST
         refreshMenu()
         tick()
         settingsWindow?.close()
+    }
+}
+
+// MARK: - 单实例锁（防止重复打开产生多个菜单栏图标）
+let lockPath = "/tmp/offworkcountdown.lock"
+let lockFD = open(lockPath, O_RDWR | O_CREAT, mode_t(0o600))
+if lockFD >= 0 {
+    if flock(lockFD, LOCK_EX | LOCK_NB) != 0 {
+        // 已有实例持有锁，当前进程直接退出
+        exit(0)
     }
 }
 
